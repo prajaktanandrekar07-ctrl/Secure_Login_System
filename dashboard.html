@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+
+{% block title %}Security Dashboard | NEXUS{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Dashboard Header -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <div class="badge">
+                <i class="bi bi-shield-check"></i>
+                SECURITY MONITORING CENTER
+            </div>
+
+            <h1>Security <span>Dashboard</span></h1>
+
+            <p>Welcome back, {{ user['username'] }}. Monitor your account security.</p>
+
+        </div>
+
+        <div class="live-status">
+
+            <span class="status-dot"></span>
+
+            SYSTEM ACTIVE
+
+        </div>
+
+    </div>
+
+
+    <!-- Statistics Cards -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="bi bi-people-fill"></i>
+            </div>
+
+            <div>
+
+                <p>Total Registered Users</p>
+
+                <h2>{{ total_users }}</h2>
+
+                <small>Accounts in database</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+
+            <div>
+
+                <p>Authentication</p>
+
+                <h2>ACTIVE</h2>
+
+                <small>Login system operational</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="bi bi-fingerprint"></i>
+            </div>
+
+            <div>
+
+                <p>Two-Factor Security</p>
+
+                <h2>
+                    {% if user['two_factor_enabled'] %}
+                        ENABLED
+                    {% else %}
+                        DISABLED
+                    {% endif %}
+                </h2>
+
+                <small>Account protection status</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                <i class="bi bi-person-check-fill"></i>
+            </div>
+
+            <div>
+
+                <p>Current User</p>
+
+                <h2>{{ user['username'] }}</h2>
+
+                <small>Authenticated account</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main Dashboard Grid -->
+
+    <div class="dashboard-grid">
+
+
+        <!-- Account Security -->
+
+        <div class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <h3>
+                    <i class="bi bi-shield-check"></i>
+                    Account Security
+                </h3>
+
+            </div>
+
+            <div class="security-item">
+
+                <span>Password Protection</span>
+
+                <span class="secure-label">PROTECTED</span>
+
+            </div>
+
+            <div class="security-item">
+
+                <span>Session Management</span>
+
+                <span class="secure-label">ACTIVE</span>
+
+            </div>
+
+            <div class="security-item">
+
+                <span>Two-Factor Authentication</span>
+
+                {% if user['two_factor_enabled'] %}
+
+                <span class="secure-label">ENABLED</span>
+
+                {% else %}
+
+                <span class="warning-label">DISABLED</span>
+
+                {% endif %}
+
+            </div>
+
+
+            {% if not user['two_factor_enabled'] %}
+
+            <a href="{{ url_for('setup_2fa') }}"
+               class="dashboard-action">
+
+                <i class="bi bi-shield-plus"></i>
+
+                Enable Two-Factor Authentication
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Recent Activity -->
+
+        <div class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <h3>
+
+                    <i class="bi bi-clock-history"></i>
+
+                    Recent Login Activity
+
+                </h3>
+
+            </div>
+
+
+            <div class="activity-list">
+
+                {% for activity in activities %}
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+
+                        {% if activity['status'] == 'SUCCESS' %}
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        {% else %}
+
+                        <i class="bi bi-exclamation-circle-fill"></i>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="activity-details">
+
+                        <strong>{{ activity['status'] }}</strong>
+
+                        <small>{{ activity['email'] }}</small>
+
+                        <small>{{ activity['activity_time'] }}</small>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <p class="empty-activity">
+                    No login activity available.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- User Information -->
+
+    <div class="dashboard-panel profile-panel">
+
+        <div class="panel-heading">
+
+            <h3>
+                <i class="bi bi-person-circle"></i>
+                Account Information
+            </h3>
+
+        </div>
+
+        <div class="profile-details">
+
+            <div>
+
+                <small>USERNAME</small>
+
+                <p>{{ user['username'] }}</p>
+
+            </div>
+
+            <div>
+
+                <small>EMAIL ADDRESS</small>
+
+                <p>{{ user['email'] }}</p>
+
+            </div>
+
+            <div>
+
+                <small>ACCOUNT CREATED</small>
+
+                <p>{{ user['created_at'] }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Logout -->
+
+    <form method="POST" action="{{ url_for('logout') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <button type="submit" class="logout-button">
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            Secure Logout
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

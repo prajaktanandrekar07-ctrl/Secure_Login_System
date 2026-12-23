@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}NEXUS SECURITY | Secure Your Digital World{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            <i class="bi bi-shield-check"></i>
+            NEXT GENERATION AUTHENTICATION
+        </div>
+
+        <h1>
+            Protect Your Digital World With
+            <span>Advanced Security.</span>
+        </h1>
+
+        <p>
+            Experience a smarter and more secure authentication system.
+            Protect your personal information with encrypted passwords,
+            advanced session management and two-factor authentication.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Get Started <i class="bi bi-arrow-right"></i>
+            </a>
+
+            <a href="{{ url_for('login') }}" class="secondary-btn">
+                <i class="bi bi-shield-lock"></i> Secure Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="security-card">
+
+        <div class="security-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <h3>Security Center</h3>
+
+        <p>Your digital identity deserves advanced protection.</p>
+
+        <div class="security-status">
+            <i class="bi bi-check-circle-fill"></i>
+            Authentication System Ready
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

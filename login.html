@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Secure Login | NEXUS SECURITY{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">
+
+            <i class="bi bi-shield-lock-fill"></i>
+
+        </div>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="auth-subtitle">
+
+            Sign in to access your secure account.
+
+        </p>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+
+        <div class="alert {{ category }}">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+        {% endwith %}
+
+
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+
+            <div class="input-group">
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+
+                    <i class="bi bi-envelope"></i>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <i class="bi bi-lock"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <i class="bi bi-eye-slash toggle-password"
+                       onclick="togglePassword('loginPassword', this)">
+                    </i>
+
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="auth-button">
+
+                Secure Login
+
+                <i class="bi bi-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+
+        <div class="auth-footer">
+
+            Don't have an account?
+
+            <a href="{{ url_for('register') }}">Create Account</a>
+
+        </div>
+
+
+        <div class="secure-note">
+
+            <i class="bi bi-shield-check"></i>
+
+            Protected authentication environment.
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

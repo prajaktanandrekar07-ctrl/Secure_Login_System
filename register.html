@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | NEXUS SECURITY{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <h2>Create Your Account</h2>
+
+        <p class="auth-subtitle">
+            Join NEXUS SECURITY and protect your digital identity.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+
+        <div class="alert {{ category }}">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <div class="input-box">
+
+                    <i class="bi bi-person"></i>
+
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter username"
+                        minlength="3"
+                        maxlength="20"
+                        pattern="[A-Za-z0-9_]+"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+
+                    <i class="bi bi-envelope"></i>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <i class="bi bi-lock"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="registerPassword"
+                        placeholder="Create password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <i class="bi bi-eye-slash toggle-password"
+                       onclick="togglePassword('registerPassword', this)">
+                    </i>
+
+                </div>
+
+                <div class="strength-container">
+
+                    <div class="strength-bar">
+                        <div id="strengthProgress"></div>
+                    </div>
+
+                    <small id="strengthText">
+                        Password strength
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Confirm Password</label>
+
+                <div class="input-box">
+
+                    <i class="bi bi-lock-fill"></i>
+
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        id="confirmPassword"
+                        placeholder="Confirm password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <i class="bi bi-eye-slash toggle-password"
+                       onclick="togglePassword('confirmPassword', this)">
+                    </i>
+
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="auth-button">
+
+                Create Secure Account
+
+                <i class="bi bi-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+
+        <div class="auth-footer">
+
+            Already have an account?
+
+            <a href="{{ url_for('login') }}">Login Here</a>
+
+        </div>
+
+        <div class="secure-note">
+
+            <i class="bi bi-shield-check"></i>
+
+            Your information is protected with secure authentication.
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
